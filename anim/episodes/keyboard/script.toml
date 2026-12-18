@@ -1,0 +1,75 @@
+[episode]
+id = "keyboard"
+title = "Can we make this keyboard better?"
+
+[[beat]]
+id = "start"
+kind = "content"
+say = "Type art. Your left index finger hits R, then reaches for T. Could another layout spare it that move?"
+facts = ["board"]
+
+[[beat]]
+id = "layout"
+kind = "content"
+say = "Keep all {f:grid#size|spoken} positions. A layout puts a different key at each one. We can move letters, but never drop one."
+facts = ["distinct", "grid", "grid#size"]
+
+[[beat]]
+id = "hands"
+kind = "content"
+say = "The board has {f:row_count|spoken} rows and {f:width|spoken} columns, but only {f:fingers#count|spoken} fingers type these keys. Each colour marks a finger on one hand."
+facts = ["row_count", "width", "fingers#count", "fingers"]
+
+[[beat]]
+id = "reach"
+kind = "content"
+say = "A ring finger covers {f:group_size|spoken} keys. An index finger spans adjacent columns, so it covers {f:key_count|spoken}. Each finger's keys form a group."
+facts = ["regions", "group_size", "key_count"]
+
+[[beat]]
+id = "pair"
+kind = "content"
+say = "Consecutive keys form a bigram. RT counts as a same-finger bigram. AR changes fingers. RR repeats a key, so it doesn't count."
+facts = ["pair"]
+
+[[beat]]
+id = "possible"
+kind = "content"
+say = "Each key can lead to any other key in its group. Every layout allows exactly {f:possible#size|spoken} such pairs. So what can moving the letters improve?"
+facts = ["possible", "possible#size"]
+
+[[beat]]
+id = "weight"
+kind = "content"
+say = "How often they occur. In the monkeyracer typing quotes, RT and TR occur {f:rt_cost|digits} times in total. Spaces break pairs."
+facts = ["rt_cost|digits", "frequency"]
+
+[[beat]]
+id = "baseline"
+kind = "content"
+say = "Count every occurrence of every same-finger pair. This QWERTY arrangement scores {f:baseline|digits}. Our question is now precise: how low can that count go on the same text?"
+facts = ["baseline|digits", "frequency"]
+
+[[beat]]
+id = "reorder"
+kind = "content"
+say = "Trade R and G under the same finger. R and T still share it. Every pair stays the same, so the score cannot change."
+facts = ["equivalent"]
+
+[[beat]]
+id = "pieces"
+kind = "content"
+say = "Lift the groups off the board. Any partition with the right group sizes fits back. We can search groups without losing a possible answer."
+facts = ["pieces"]
+
+[[beat]]
+id = "sum"
+kind = "content"
+say = "Each counted pair belongs to one group. Add the groups' costs. A pair crossing fingers adds nothing."
+facts = ["group_cost"]
+
+[[beat]]
+id = "zoom"
+kind = "content"
+say = "Imagine a different layout with just these slots left. How should we group the remaining letters?"
+facts = ["winner", "splits"]

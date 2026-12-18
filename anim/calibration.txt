@@ -1,0 +1,15 @@
+# Calibration passage for `leanvid calibrate`: about a minute of neutral prose, read aloud at narration
+# pace with the pauses you would leave in an episode. Lines starting with # are not part of it.
+# It avoids numbers and the series' vocabulary, so nothing in it slows the read down or speeds it up.
+
+Early in the morning, the market by the river is still quiet. A baker carries trays of bread from
+a van, and the smell drifts across the square before the first customers arrive. Somewhere a radio
+is playing, too softly to make out the song.
+
+By the time the sun clears the rooftops, the stalls are open. People move slowly between them,
+picking up apples, turning them over, putting them back. A child asks why the fish are lying on
+ice, and her father takes a moment before he answers.
+
+Nobody here is in a hurry. That is the point of coming early. You can stand at the edge of the
+square with a warm cup in your hands and watch the whole place wake up, one shutter at a time,
+until the noise of the day finally arrives and the quiet is gone.

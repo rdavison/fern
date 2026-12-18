@@ -1,0 +1,775 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://leanvid.invalid/leanvid-export-1.schema.json",
+  "title": "leanvid-export/1",
+  "description": "Facts exported from Lean for a video series. Written only by anim/export/Export.lean. Every number on screen or in narration is a value in this document. The tier of a fact is computed by the exporter from check and axioms; the conditionals below re-derive it, so a hand-edited tier fails validation. Fact keys are unique (enforced by the exporter and by leanvid.facts; JSON Schema cannot express it).",
+  "type": "object",
+  "required": [
+    "schema",
+    "mode",
+    "lean_rev",
+    "lean_dirty",
+    "toolchain",
+    "mathlib_rev",
+    "imports_fresh",
+    "exporter_rev",
+    "checks_sha",
+    "generated_at",
+    "parts",
+    "facts"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "leanvid-export/1"
+    },
+    "mode": {
+      "enum": [
+        "dev",
+        "release"
+      ]
+    },
+    "lean_rev": {
+      "description": "Commit of the Lean sources: the last commit touching the manifest's LeanVid.project.leanPaths (default: the repository minus anim/). All zeros when there is no git (dev only). All parts of a merged document agree on it.",
+      "$ref": "#/$defs/sha"
+    },
+    "lean_dirty": {
+      "description": "Whether any of those paths has uncommitted changes (or git is missing) in any part's checkout.",
+      "type": "boolean"
+    },
+    "toolchain": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mathlib_rev": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "imports_fresh": {
+      "description": "Whether `lake build --no-build M` succeeded for every --import M of the run (true = up to date); null when no part imported anything.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "exporter_rev": {
+      "description": "Git blob hashes of Export.lean and Facts.lean, joined by '+'.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}\\+[0-9a-f]{40}$"
+    },
+    "checks_sha": {
+      "description": "Git blob hash of the generated ReleaseChecks.lean (release only).",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/sha"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "generated_at": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "parts": {
+      "description": "One record per exporter run merged into this document (a run exports some manifest groups from one Lake build).",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/part"
+      }
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/fact"
+      }
+    }
+  },
+  "allOf": [
+    {
+      "description": "The release rules as far as the document can show them: a release document has no unchecked fact, a clean tree, fresh imports and a checks file.",
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "release"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "lean_dirty": {
+            "const": false
+          },
+          "checks_sha": {
+            "$ref": "#/$defs/sha"
+          },
+          "facts": {
+            "items": {
+              "properties": {
+                "check": {
+                  "enum": [
+                    "theorem",
+                    "kernel"
+                  ]
+                },
+                "tier": {
+                  "enum": [
+                    "K",
+                    "N"
+                  ]
+                },
+                "olean_fresh": {
+                  "const": true
+                }
+              }
+            }
+          },
+          "imports_fresh": {
+            "not": {
+              "const": false
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "part": {
+      "type": "object",
+      "required": [
+        "label",
+        "groups",
+        "imports",
+        "lean_rev",
+        "head_rev",
+        "lean_dirty",
+        "toolchain",
+        "imports_fresh",
+        "generated_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "Which checkout ran this part (e.g. self, release)."
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "imports": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "lean_rev": {
+          "$ref": "#/$defs/sha"
+        },
+        "head_rev": {
+          "$ref": "#/$defs/sha"
+        },
+        "lean_dirty": {
+          "type": "boolean"
+        },
+        "toolchain": {
+          "type": "string"
+        },
+        "imports_fresh": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "generated_at": {
+          "type": "string"
+        }
+      }
+    },
+    "valueType": {
+      "description": "A Lean type from the closed grammar T ::= Nat | Int | Bool | Char | String | UInt64 | Fin N | List T | Option T | Finset T | T × T, compound arguments parenthesised.",
+      "type": "string",
+      "pattern": "^(Nat|Int|Bool|Char|String|UInt64|Fin [0-9]+|List .+|Option .+|Finset .+|.+ × .+)$"
+    },
+    "payload": {
+      "description": "Nat, Int, UInt64 and Fin as decimal strings; Char and String as strings; Bool as a boolean; List and Finset (increasing order) as arrays; a pair as a two-element array; Option as null or its payload.",
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/payload"
+          }
+        }
+      ]
+    },
+    "value": {
+      "type": "object",
+      "required": [
+        "type",
+        "dec"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/valueType"
+        },
+        "dec": {
+          "$ref": "#/$defs/payload"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "pattern": "^(Nat|UInt64|Fin [0-9]+)$"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "dec": {
+                "type": "string",
+                "pattern": "^[0-9]+$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "Int"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "dec": {
+                "type": "string",
+                "pattern": "^-?[0-9]+$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "Bool"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "dec": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "pattern": "^(List|Finset) "
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "dec": {
+                "type": "array"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "axiom": {
+      "type": "string",
+      "minLength": 1
+    },
+    "standardAxiom": {
+      "enum": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "nativeAxiom": {
+      "description": "An axiom that trusts compiled code: native_decide's per-use axiom, or the older global Lean.ofReduceBool / Lean.trustCompiler.",
+      "type": "string",
+      "pattern": "(\\._native\\.native_decide\\.ax_[0-9_]+|^Lean\\.ofReduceBool|^Lean\\.trustCompiler)$"
+    },
+    "fact": {
+      "type": "object",
+      "required": [
+        "key",
+        "provenance",
+        "decl",
+        "roles",
+        "expr",
+        "statement",
+        "value",
+        "check",
+        "method",
+        "check_decl",
+        "axioms",
+        "tier",
+        "module",
+        "olean_fresh",
+        "elapsed_ms",
+        "concepts"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "description": "Registry key; scripts and scenes reference only this. Dot-separated identifiers.",
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z0-9_]+)*$"
+        },
+        "provenance": {
+          "enum": [
+            "theorem-role",
+            "evaluation",
+            "input"
+          ]
+        },
+        "decl": {
+          "description": "theorem-role: the declaration whose statement is read. evaluation/input: the project constant of the term whose module comes last in import order.",
+          "type": "string"
+        },
+        "roles": {
+          "description": "theorem-role: role name -> literal read from the elaborated statement (may be empty for a statement with no numbers). Otherwise null.",
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/value"
+              },
+              "propertyNames": {
+                "pattern": "^[A-Za-z][A-Za-z0-9_]*$"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expr": {
+          "description": "evaluation/input: the evaluated Lean term, pretty-printed.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "statement": {
+          "description": "theorem-role: the declaration's type, pretty-printed.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "value": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/value"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "check": {
+          "description": "theorem: read from a declaration's statement. kernel: an evaluation re-checked by the kernel in ReleaseChecks.lean. eval: plain evaluation (dev). cached: copied from an earlier export. stub: a hand-written placeholder.",
+          "enum": [
+            "theorem",
+            "kernel",
+            "eval",
+            "cached",
+            "stub"
+          ]
+        },
+        "method": {
+          "type": "string",
+          "pattern": "^(statement-literal|decide \\+kernel|rfl|evalExpr|hand-stub|copied:[0-9a-f]{40})$"
+        },
+        "check_decl": {
+          "description": "kernel: the generated declaration in ReleaseChecks.lean.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "axioms": {
+          "description": "collectAxioms of decl (theorem) or of check_decl (kernel); null when nothing was checked.",
+          "oneOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/axiom"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tier": {
+          "description": "Computed, never typed. K: standard axioms only. N: standard plus native-code axioms (native_decide). unchecked: eval, cached or stub. other: any further axiom (release refuses it).",
+          "enum": [
+            "K",
+            "N",
+            "unchecked",
+            "other"
+          ]
+        },
+        "module": {
+          "type": "string"
+        },
+        "olean_fresh": {
+          "description": "Whether `lake build --no-build <module>` (which checks the module and everything it imports) succeeded in the run that exported this fact.",
+          "type": "boolean"
+        },
+        "elapsed_ms": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "concepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "provenance": {
+                "const": "theorem-role"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "roles": {
+                "type": "object"
+              },
+              "statement": {
+                "type": "string"
+              },
+              "expr": {
+                "type": "null"
+              },
+              "value": {
+                "type": "null"
+              },
+              "check": {
+                "enum": [
+                  "theorem",
+                  "cached",
+                  "stub"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "roles": {
+                "type": "null"
+              },
+              "expr": {
+                "type": "string"
+              },
+              "statement": {
+                "type": "null"
+              },
+              "check": {
+                "enum": [
+                  "kernel",
+                  "eval",
+                  "cached",
+                  "stub"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "description": "an evaluated or input fact carries its value unless it is a stub",
+          "if": {
+            "properties": {
+              "provenance": {
+                "enum": [
+                  "evaluation",
+                  "input"
+                ]
+              },
+              "check": {
+                "enum": [
+                  "kernel",
+                  "eval",
+                  "cached"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "$ref": "#/$defs/value"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "theorem"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "method": {
+                "const": "statement-literal"
+              },
+              "check_decl": {
+                "type": "null"
+              },
+              "axioms": {
+                "type": "array"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "kernel"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "method": {
+                "enum": [
+                  "decide +kernel",
+                  "rfl"
+                ]
+              },
+              "check_decl": {
+                "type": "string"
+              },
+              "axioms": {
+                "type": "array"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "eval"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "method": {
+                "const": "evalExpr"
+              },
+              "check_decl": {
+                "type": "null"
+              },
+              "axioms": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "cached"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "method": {
+                "pattern": "^copied:"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "check": {
+                "const": "stub"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "method": {
+                "const": "hand-stub"
+              },
+              "check_decl": {
+                "type": "null"
+              },
+              "axioms": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "description": "tier for unchecked facts",
+          "if": {
+            "properties": {
+              "check": {
+                "enum": [
+                  "eval",
+                  "cached",
+                  "stub"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "tier": {
+                "const": "unchecked"
+              }
+            }
+          }
+        },
+        {
+          "description": "tier K: checked, standard axioms only",
+          "if": {
+            "properties": {
+              "check": {
+                "enum": [
+                  "theorem",
+                  "kernel"
+                ]
+              },
+              "axioms": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/standardAxiom"
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "tier": {
+                "const": "K"
+              }
+            }
+          }
+        },
+        {
+          "description": "tier N: checked, at least one native_decide axiom, nothing else non-standard",
+          "if": {
+            "properties": {
+              "check": {
+                "enum": [
+                  "theorem",
+                  "kernel"
+                ]
+              },
+              "axioms": {
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/standardAxiom"
+                    },
+                    {
+                      "$ref": "#/$defs/nativeAxiom"
+                    }
+                  ]
+                },
+                "contains": {
+                  "$ref": "#/$defs/nativeAxiom"
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "tier": {
+                "const": "N"
+              }
+            }
+          }
+        },
+        {
+          "description": "tier other: checked, with an axiom that is neither standard nor native_decide",
+          "if": {
+            "properties": {
+              "check": {
+                "enum": [
+                  "theorem",
+                  "kernel"
+                ]
+              },
+              "axioms": {
+                "type": "array",
+                "contains": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/standardAxiom"
+                      },
+                      {
+                        "$ref": "#/$defs/nativeAxiom"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "tier": {
+                "const": "other"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

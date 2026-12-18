@@ -1,0 +1,16 @@
+# Count-free idioms the number lint lets through. Format: registry/README.md.
+#
+# One list for the whole series. A row holds a phrase with no count in it, a reason, and who signed
+# it off. A phrase that states or implies a count is never an idiom: key it instead, with a
+# {f:REF|STYLE} placeholder or a [[keyed]] row in the episode's registry. "one" and "a" are exempt
+# already.
+
+[[phrase]]
+text = "one after the other"
+reason = "order of events, not a count"
+signed = "starter kit"
+
+[[phrase]]
+text = "in a row"
+reason = "consecutive events, not a count"
+signed = "starter kit"

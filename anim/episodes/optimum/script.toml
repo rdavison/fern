@@ -1,0 +1,69 @@
+[episode]
+id = "optimum"
+title = "How do we know we tried enough?"
+
+[[beat]]
+id = "replace"
+kind = "content"
+say = "Now imagine more groups. Keep one triple fixed. If we could regroup the remaining keys more cheaply, the whole layout would get cheaper too."
+facts = ["group_cost"]
+
+[[beat]]
+id = "step"
+kind = "content"
+say = "An optimal grouping needs an optimal finish. Pick the highest numbered key. Its triple must contain some pair of partners. Try every pair."
+facts = ["step"]
+
+[[beat]]
+id = "reuse"
+kind = "content"
+say = "Add each triple's cost to the best cost for the keys left over. The same leftover keys always pose the same problem. Save that answer and reuse it."
+facts = ["step", "triple_min"]
+
+[[beat]]
+id = "index"
+kind = "content"
+say = "The index fingers need larger groups. Try every set of {f:index_keys|spoken} index keys. Each leaves {f:remaining#size|spoken} keys for triples."
+facts = ["index_keys", "remaining", "remaining#size", "winner"]
+
+[[beat]]
+id = "split"
+kind = "content"
+say = "For each choice, try every equal split between the index fingers. Even the cheapest index split still needs the cost of finishing the other fingers."
+facts = ["index_split"]
+
+[[beat]]
+id = "full"
+kind = "content"
+say = "Every layout makes one of those choices. Each winning combination fits back on the board. So the smallest total really is the minimum over all layouts."
+facts = ["layouts"]
+
+[[beat]]
+id = "fast"
+kind = "content"
+say = "That describes a mathematical search. Does the fast program agree? It returns that same minimum whenever the counts fit the table."
+facts = ["refine"]
+
+[[beat]]
+id = "least"
+kind = "content"
+say = "Read across the arrow. If the solver returns k, IsLeast says a layout reaches k and no layout beats it."
+facts = ["returned"]
+
+[[beat]]
+id = "witness"
+kind = "content"
+say = "Here is a layout that reaches {f:witness#score|digits}. The certificate checks the groups against the monkeyracer counts. That alone doesn't rule out a cheaper layout."
+facts = ["winner", "witness", "witness#score|digits"]
+
+[[beat]]
+id = "native"
+kind = "content"
+say = "Fern's recorded search returned that same score. This step trusts Lean's compiler and runtime. Apply the solver theorem: no layout on these keys scores lower."
+facts = ["returned", "witness#score"]
+
+[[beat]]
+id = "end"
+kind = "content"
+say = "Type art again. R and T now use different fingers. The whole text needs fewer same-finger jumps. That doesn't say which layout feels best."
+facts = ["baseline", "witness#score", "returned"]

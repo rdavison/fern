@@ -1,0 +1,63 @@
+[episode]
+id = "greedy"
+title = "The cheapest mistake"
+
+[[beat]]
+id = "deal"
+kind = "content"
+say = "Only these {f:key_count|spoken} letters remain. Each finger needs {f:group_size|spoken}. Their costs add, so we need the cheapest total."
+facts = ["key_count", "group_size", "splits", "group_cost"]
+
+[[beat]]
+id = "choose"
+kind = "content"
+say = "Call the group with Z the left group. Here are the cheapest starts. Which would you pick?"
+facts = ["splits"]
+
+[[beat]]
+id = "price"
+kind = "content"
+say = "Would you pay {f:splits[2][6]|spoken} when you could pay {f:splits[0][6]|spoken}?"
+facts = ["splits[2][6]", "splits[0][6]"]
+
+[[beat]]
+id = "catch"
+kind = "content"
+say = "Put B with Z and X. That leaves R and S together."
+facts = ["splits"]
+
+[[beat]]
+id = "pair"
+kind = "content"
+say = "In the same quotes, RS and SR alone account for {f:rs_cost|digits} points on the right."
+facts = ["rs_cost|digits"]
+
+[[beat]]
+id = "other"
+kind = "content"
+say = "Try V instead. The left side is still cheap, but R and S still share a finger."
+facts = ["splits"]
+
+[[beat]]
+id = "switch"
+kind = "content"
+say = "Back to B. Now trade it for R. Watch the expensive pair split apart."
+facts = ["splits"]
+
+[[beat]]
+id = "win"
+kind = "content"
+say = "We paid a little more on the left. The total fell from {f:splits[0][8]|rounded} to {f:splits[2][8]|rounded}."
+facts = ["splits", "splits[0][8]", "splits[2][8]"]
+
+[[beat]]
+id = "all"
+kind = "content"
+say = "Every split puts Z somewhere. Call that side the left and try every pair of partners."
+facts = ["splits", "step"]
+
+[[beat]]
+id = "lesson"
+kind = "content"
+say = "Here the leftover keys can only form one group. With more keys, how do we find the cheapest finish?"
+facts = ["splits", "step"]

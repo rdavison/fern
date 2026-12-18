@@ -1,0 +1,7 @@
+[[banned]]
+label = "The pilot solves only a subproblem"
+words = ["best keyboard", "unique layout", "most comfortable", "fastest layout"]
+
+[native]
+knowing = ["proved", "proven", "proves", "checked", "known"]
+qualifier = ["compiled code", "native code"]

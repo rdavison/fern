@@ -1,0 +1,43 @@
+# Test fixture: series rules used by tests/test_lint.py and the good/bad fixtures (copied into each).
+
+[[meaning]]
+name = "least"
+fact = "handshakes_eleven"
+words = ["least", "fewest", "lowest", "best", "minimum", "nothing goes lower"]
+
+[[meaning]]
+name = "only"
+words = ["only", "unique", "uniquely", "one and no other"]
+
+[[meaning]]
+name = "knowing"
+words = ["proved", "proven", "proves", "checked", "known", "Lean shows"]
+
+[[banned]]
+label = "stumble"
+pattern = '\bstumbl\w*'
+
+[[banned]]
+label = "the best party"
+words = ["best party"]
+
+[[banned]]
+label = "\"order\""
+pattern = '\borders?\b'
+description_ok = true
+
+[[banned]]
+label = "run times and memory"
+pattern = '\b(?:years?|hours?|memory)\b'
+
+[[alias]]
+term = "orbit"
+alias = "family"
+
+[[alias]]
+term = "orbit"
+alias = "families"
+
+[native]
+knowing = ["proved", "proven", "proves", "checked", "known"]
+qualifier = ["compiled code"]

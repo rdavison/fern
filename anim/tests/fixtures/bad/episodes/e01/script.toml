@@ -1,0 +1,22 @@
+# Test fixture: an episode that breaks every lint rule at least once. Not narration.
+
+[episode]
+id = "e01"
+title = "Handshakes for everyone"
+
+[[beat]]
+id = "a"
+kind = "content"
+say = "The fewest handshakes is {f:handshakes_eleven|spoken}. Do not stumble."
+facts = ["handshakes_eleven"]
+
+[[beat]]
+id = "b"
+kind = "content"
+say = "A handshake: Lean proved {f:handshakes_big#value|spoken} of them."
+facts = ["handshakes_big#value"]
+
+[[beat]]
+id = "c"
+kind = "content"
+say = "Eight guests left early."
