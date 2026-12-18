@@ -1,0 +1,53 @@
+# Render configuration for leanvid, read by `leanvid.load_config()`.
+
+# "dev" or "release". The environment variable LEANVID_MODE overrides it.
+#   dev:     plain-eval facts allowed, stub facts allowed, every frame watermarked.
+#   release: the export must be a kernel-checked release export; see [release] below.
+mode = "dev"
+
+# Inclusive narration rate: words per minute with pauses included. An estimate until a timed read
+# (`leanvid calibrate`) replaces it.
+wpm = 142
+
+# One profile per mode. dev matches `manim -ql`, release matches `manim -qh` (1080p60).
+[render.dev]
+fps = 15
+resolution = [854, 480]
+
+[render.release]
+fps = 60
+resolution = [1920, 1080]
+
+# Watermark texts. Dev frames always carry `dev`; `stub` is added once any stub fact is used.
+[marks]
+dev = "DEV"
+stub = "STUB"
+
+# `leanvid budget`: an episode's length must fall in [min_seconds, max_seconds]; overhead beats
+# (kinds recap, model, qualifier) fail above min(overhead_cap seconds, overhead_fail of the total)
+# and warn above overhead_warn of the total.
+# Finish when the explanation is complete. Never pad a cut to reach a floor.
+[budget]
+min_seconds = 0
+max_seconds = 480
+overhead_cap = 60
+overhead_fail = 0.15
+overhead_warn = 0.10
+
+# Prefixes trimmed from Lean statements before they are drawn (`TheoremCard`, `LeanCard`).
+# ADAPT: your namespaces, longest first.
+[display]
+trim_namespaces = ["Fern.Ortholinear.", "Fern.Solver."]
+
+# What a release load refuses (export/README.md, "Release mode"). leanvid holds the same list as a
+# floor: this table may add to it, but a config that drops an entry or sets a flag to false is
+# rejected.
+[release]
+refuse_checks = ["eval", "cached", "stub"]   # every value theorem-read or kernel-checked
+refuse_tiers = ["unchecked", "other"]        # K or N only
+require_export_mode_release = true           # the JSON itself says mode = "release"
+require_olean_fresh = true                   # every fact came from an up-to-date olean
+require_clean_lean = true                    # lean_dirty is false
+require_imports_fresh = true                 # every --import library was up to date
+require_checks_sha = true                    # ReleaseChecks.lean was generated
+refuse_stub_file = true                      # data/export.stub.json is never read

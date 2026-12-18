@@ -1,0 +1,9 @@
+# Test fixture: a registry with a source that is not a fact.
+
+[episode]
+id = "e01"
+
+[[term]]
+term = "handshake"
+named_at = "b"
+source = "no_such_fact"

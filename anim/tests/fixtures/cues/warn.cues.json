@@ -1,0 +1,48 @@
+{
+  "scene": "E09",
+  "episode": "e09",
+  "mode": "dev",
+  "wpm": 140.0,
+  "beats": [
+    {
+      "id": "intro",
+      "kind": "content",
+      "start": 0.0,
+      "end": 40.0,
+      "estimate": 40.0,
+      "overrun": 0.0
+    },
+    {
+      "id": "recap",
+      "kind": "recap",
+      "start": 40.0,
+      "end": 55.0,
+      "estimate": 15.0,
+      "overrun": 0.0
+    },
+    {
+      "id": "body",
+      "kind": "content",
+      "start": 55.0,
+      "end": 201.0,
+      "estimate": 146.0,
+      "overrun": 0.0
+    },
+    {
+      "id": "model",
+      "kind": "model",
+      "start": 201.0,
+      "end": 213.0,
+      "estimate": 12.0,
+      "overrun": 0.0
+    },
+    {
+      "id": "close",
+      "kind": "content",
+      "start": 213.0,
+      "end": 240.0,
+      "estimate": 27.0,
+      "overrun": 0.0
+    }
+  ]
+}

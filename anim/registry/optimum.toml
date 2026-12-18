@@ -1,0 +1,7 @@
+[episode]
+id = "optimum"
+title_at = "replace"
+
+[description]
+one_idea = "A score needs a witness and a lower bound to establish optimality."
+body = "The correctness theorem covers every returned value. The monkeyracer minimum also relies on compiled code, as documented in FernResults.lean."

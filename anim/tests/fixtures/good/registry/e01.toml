@@ -1,0 +1,34 @@
+# Test fixture: the registry for tests/fixtures/good/episodes/e01.
+
+[episode]
+id = "e01"
+title_at = "party"
+
+[[term]]
+term = "handshake"
+shown_at = "party"
+named_at = "count"
+source = "handshakes_ten#value"
+
+[[term]]
+term = "kernel"
+named_at = "kernel"
+source = "decl:Demo.handshakes_ten"
+
+[[gate]]
+meaning = "knowing"
+opens_at = "kernel"
+source = "handshakes_ten"
+
+[[keyed]]
+phrase = "twice"
+source = "two_mul_handshakes"
+where = ["description"]
+reason = "the closed form's factor"
+
+[description]
+one_idea = "Among {f:handshakes_ten#people|spoken} people there are {f:handshakes_ten#value|digits} handshakes."
+body = """
+Twice the handshakes, plus one per person, is the number of people squared: the order of
+the terms does not matter.
+"""

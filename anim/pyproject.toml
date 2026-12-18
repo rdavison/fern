@@ -1,0 +1,35 @@
+[project]
+name = "leanvid"
+version = "0.1.0"
+description = "Narrated ManimCE episodes whose every number comes from a Lean 4 export"
+# manim's native dependencies (pycairo, ManimPango, av) may not ship wheels for 3.14 yet.
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "jsonschema>=4.26.0",
+    "manim>=0.19",
+]
+
+[project.scripts]
+leanvid = "leanvid.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["leanvid"]
+
+[tool.uv]
+package = true
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+# leanvid is installed editable (for the `leanvid` script); tests also import it from this directory.
+pythonpath = ["."]
+testpaths = ["tests"]
+# Keep pytest's cache directory out of the tree.
+addopts = "-p no:cacheprovider"

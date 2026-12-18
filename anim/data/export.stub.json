@@ -1,0 +1,28 @@
+{
+  "toolchain": "stub",
+  "schema": "leanvid-export/1",
+  "parts": [
+    {
+      "label": "stub",
+      "groups": [
+        "stub"
+      ],
+      "imports": [],
+      "lean_rev": "0000000000000000000000000000000000000000",
+      "head_rev": "0000000000000000000000000000000000000000",
+      "lean_dirty": false,
+      "toolchain": "stub",
+      "imports_fresh": null,
+      "generated_at": "2000-01-01T00:00:00Z"
+    }
+  ],
+  "mode": "dev",
+  "mathlib_rev": null,
+  "lean_rev": "0000000000000000000000000000000000000000",
+  "lean_dirty": false,
+  "imports_fresh": null,
+  "generated_at": "2000-01-01T00:00:00Z",
+  "facts": [],
+  "exporter_rev": "0000000000000000000000000000000000000000+0000000000000000000000000000000000000000",
+  "checks_sha": null
+}

@@ -1,0 +1,39 @@
+source = "Lean"
+voice = "tts"
+remote = false
+delegate = ""
+retries = 1
+revisions = 3
+
+[episodes]
+keyboard_to_optimum = ["keyboard", "greedy", "optimum"]
+
+[outcome.keyboard]
+author = "animator"
+objective = "Explain why a keyboard's same-finger score depends on which keys share a finger."
+prior = []
+misconception = "Every layout allows the same number of pairs, so every layout scores the same."
+visual = "Type on a populated keyboard, highlight each finger's reach and move letters inside a group."
+facts = ["grid", "distinct", "fingers", "regions", "pair", "possible", "frequency", "equivalent", "pieces", "group_cost"]
+question = "If the keys on one finger trade rows, what happens to its score on the same text? Why?"
+criterion = "The viewer distinguishes grid columns from finger groups and explains why the counted pairs stay the same."
+
+[outcome.greedy]
+author = "animator"
+objective = "Explain why choosing the cheapest group first can lose."
+prior = ["keyboard"]
+misconception = "The cheapest triple containing the fixed key must belong to the best split."
+visual = "Exchange B and R. Keep the cost of each group visible as R and S separate."
+facts = ["group_cost", "splits", "rs_cost", "step"]
+question = "If you know the cheapest triple containing Z, what else must you compare before choosing it?"
+criterion = "The viewer compares complete costs and explains why a cheap start can leave expensive pairs."
+
+[outcome.optimum]
+author = "animator"
+objective = "Explain why the reported score is attainable and why no layout scores lower on this table."
+prior = ["keyboard", "greedy"]
+misconception = "Finding one low score proves a unique best keyboard."
+visual = "Reassemble the keyboard, compare its score with the starting score and match both proof obligations to IsLeast."
+facts = ["step", "triple_min", "remaining", "index_split", "layouts", "refine", "returned", "witness", "winner"]
+question = "What would disprove the minimum, and would another layout tying it do so?"
+criterion = "The viewer distinguishes a witness from the all-layout lower bound, allows ties and identifies the metric and corpus."

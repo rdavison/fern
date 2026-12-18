@@ -1,0 +1,7 @@
+[episode]
+id = "greedy"
+title_at = "deal"
+
+[description]
+one_idea = "The cheapest group can leave expensive letters together."
+body = "Choose companions for Z in a small keyboard puzzle. Each group uses a single finger. The counts come from monkeyracer, a collection of typing quotes."

@@ -1,0 +1,32 @@
+# Test fixture: a tiny episode that passes `leanvid lint`, over the demo export's facts.
+
+[episode]
+id = "e01"
+title = "Every hand, once"
+
+[[beat]]
+id = "party"
+kind = "content"
+say = "At a party of {f:handshakes_ten#people|spoken} people, every pair shakes hands once."
+hold = 0.5
+facts = ["handshakes_ten#people"]
+
+[[beat]]
+id = "count"
+kind = "content"
+say = "That is {f:handshakes_ten#value|spoken} handshakes, a number that never moves."
+hold = 0.5
+facts = ["handshakes_ten#value|digits"]
+
+[[beat]]
+id = "kernel"
+kind = "content"
+say = "Lean's kernel checked the count."
+hold = 0.5
+facts = ["handshakes_ten"]
+
+[[beat]]
+id = "model"
+kind = "model"
+say = "Guests arrive one after the other."
+hold = 0.5

@@ -1,0 +1,6 @@
+.venv/
+media/
+episodes/*/*.wav
+episodes/*/*.timing.json
+__pycache__/
+*.pyc

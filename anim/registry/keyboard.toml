@@ -1,0 +1,7 @@
+[episode]
+id = "keyboard"
+title_at = "start"
+
+[description]
+one_idea = "Moving a key between fingers changes which pairs contribute to the score."
+body = "Start with the word art on a QWERTY grid. Fern's finger groups explain why a rearrangement can change the number of same-finger transitions on a fixed text."

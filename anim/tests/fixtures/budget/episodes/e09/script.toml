@@ -1,0 +1,34 @@
+# Test fixture for `leanvid budget` and `leanvid subs`: beat ids and kinds match tests/fixtures/cues/*.json.
+# The timings come from the cue files, not from these words.
+
+[episode]
+id = "e09"
+title = "Budget fixture"
+
+[[beat]]
+id = "intro"
+kind = "content"
+say = "Every party of guests has its own count of handshakes, and this sentence is long enough to need more than a single subtitle card on screen."
+hold = 0.5
+
+[[beat]]
+id = "recap"
+kind = "recap"
+say = "So far: a party, a count and a proof."
+
+[[beat]]
+id = "body"
+kind = "content"
+say = "Here the real work happens."
+hold = 2.0
+
+[[beat]]
+id = "model"
+kind = "model"
+say = ""
+hold = 1.0
+
+[[beat]]
+id = "close"
+kind = "content"
+say = "That is where this fixture stops."
